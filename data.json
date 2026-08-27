@@ -1,0 +1,181 @@
+{
+  "business": {
+    "name": "My Small Business",
+    "category": "Retail",
+    "location": "India"
+  },
+  "products": [
+    {
+      "id": 1,
+      "name": "Product A",
+      "category": "General",
+      "price": 1200,
+      "costPrice": 700,
+      "stock": 18,
+      "minStock": 5
+    },
+    {
+      "id": 2,
+      "name": "Product B",
+      "category": "General",
+      "price": 850,
+      "costPrice": 480,
+      "stock": 34,
+      "minStock": 8
+    },
+    {
+      "id": 3,
+      "name": "Product C",
+      "category": "General",
+      "price": 1600,
+      "costPrice": 950,
+      "stock": 9,
+      "minStock": 3
+    },
+    {
+      "id": 4,
+      "name": "Product D",
+      "category": "General",
+      "price": 1100,
+      "costPrice": 620,
+      "stock": 14,
+      "minStock": 4
+    },
+    {
+      "id": 5,
+      "name": "Product E",
+      "category": "General",
+      "price": 700,
+      "costPrice": 390,
+      "stock": 27,
+      "minStock": 6
+    },
+    {
+      "id": 6,
+      "name": "Product F",
+      "category": "General",
+      "price": 2200,
+      "costPrice": 1300,
+      "stock": 4,
+      "minStock": 2
+    }
+  ],
+  "customers": [
+    {
+      "id": 1,
+      "name": "Priya Sharma",
+      "phone": "9876543210",
+      "totalPurchased": 8796,
+      "pendingAmount": 3798
+    },
+    {
+      "id": 2,
+      "name": "Rahul Sharma",
+      "phone": "9876501234",
+      "totalPurchased": 9096,
+      "pendingAmount": 9096
+    },
+    {
+      "id": 3,
+      "name": "Ananya Gupta",
+      "phone": "9898989898",
+      "totalPurchased": 2199,
+      "pendingAmount": 0
+    },
+    {
+      "id": 4,
+      "name": "Neha Singh",
+      "phone": "9811112233",
+      "totalPurchased": 2499,
+      "pendingAmount": 0
+    }
+  ],
+  "sales": [
+    {
+      "id": 1,
+      "productId": 1,
+      "customerId": 1,
+      "quantity": 2,
+      "sellingPrice": 2499,
+      "paymentStatus": "Paid",
+      "dateDaysAgo": 6,
+      "date": "2026-08-20T17:10:50.273Z"
+    },
+    {
+      "id": 2,
+      "productId": 2,
+      "customerId": 2,
+      "quantity": 3,
+      "sellingPrice": 1699,
+      "paymentStatus": "Pending",
+      "dateDaysAgo": 5,
+      "date": "2026-08-21T17:10:50.273Z"
+    },
+    {
+      "id": 3,
+      "productId": 4,
+      "customerId": 3,
+      "quantity": 1,
+      "sellingPrice": 2199,
+      "paymentStatus": "Paid",
+      "dateDaysAgo": 4,
+      "date": "2026-08-22T17:10:50.273Z"
+    },
+    {
+      "id": 4,
+      "productId": 5,
+      "customerId": 1,
+      "quantity": 2,
+      "sellingPrice": 1899,
+      "paymentStatus": "Pending",
+      "dateDaysAgo": 2,
+      "date": "2026-08-24T17:10:50.273Z"
+    },
+    {
+      "id": 5,
+      "productId": 1,
+      "customerId": 4,
+      "quantity": 1,
+      "sellingPrice": 2499,
+      "paymentStatus": "Paid",
+      "dateDaysAgo": 1,
+      "date": "2026-08-25T17:10:50.273Z"
+    },
+    {
+      "id": 6,
+      "productId": 3,
+      "customerId": 2,
+      "quantity": 1,
+      "sellingPrice": 3999,
+      "paymentStatus": "Pending",
+      "dateDaysAgo": 0,
+      "date": "2026-08-26T17:10:50.273Z"
+    }
+  ],
+  "expenses": [
+    {
+      "id": 1,
+      "title": "Shop Rent",
+      "category": "Rent",
+      "amount": 3500,
+      "dateDaysAgo": 12,
+      "date": "2026-08-14T17:10:50.273Z"
+    },
+    {
+      "id": 2,
+      "title": "Supplier Payment",
+      "category": "Suppliers",
+      "amount": 4500,
+      "dateDaysAgo": 5,
+      "date": "2026-08-21T17:10:50.273Z"
+    },
+    {
+      "id": 3,
+      "title": "Utilities",
+      "category": "Utilities",
+      "amount": 1200,
+      "dateDaysAgo": 2,
+      "date": "2026-08-24T17:10:50.273Z"
+    }
+  ]
+}
