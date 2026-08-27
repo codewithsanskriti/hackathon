@@ -6,6 +6,7 @@ const url = require('url');
 const PORT = process.env.PORT || 4000;
 const PUBLIC = path.join(__dirname, 'public');
 const DATA_FILE = path.join(__dirname, 'data.json');
+const IS_VERCEL = Boolean(process.env.VERCEL);
 
 const seed = {
   business: { name: 'My Small Business', category: 'Retail', location: 'India' },
@@ -39,10 +40,15 @@ const seed = {
 };
 
 function load() {
-  if (!fs.existsSync(DATA_FILE)) fs.writeFileSync(DATA_FILE, JSON.stringify(seed, null, 2));
+  if (!fs.existsSync(DATA_FILE)) {
+    if (!IS_VERCEL) fs.writeFileSync(DATA_FILE, JSON.stringify(seed, null, 2));
+    return JSON.parse(JSON.stringify(seed));
+  }
   return JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
 }
-function save(db) { fs.writeFileSync(DATA_FILE, JSON.stringify(db, null, 2)); }
+function save(db) {
+  if (!IS_VERCEL) fs.writeFileSync(DATA_FILE, JSON.stringify(db, null, 2));
+}
 function idNext(arr) { return arr.length ? Math.max(...arr.map(x => x.id)) + 1 : 1; }
 function dateAgo(days) { return new Date(Date.now() - days * 864e5).toISOString(); }
 function normalize(db) {
@@ -170,13 +176,15 @@ function routeId(pathname, base) {
   return m ? Number(m[1]) : null;
 }
 
+const database = load();
+
 const server = http.createServer(async (req, res) => {
   const u = url.parse(req.url, true);
   if (req.method === 'OPTIONS') {
     res.writeHead(204, { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS' });
     return res.end();
   }
-  const db = load();
+  const db = database;
   normalize(db);
   save(db);
 
@@ -348,4 +356,8 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => console.log(`Smart Business running at http://localhost:${PORT}`));
+if (require.main === module) {
+  server.listen(PORT, () => console.log(`Smart Business running at http://localhost:${PORT}`));
+}
+
+module.exports = (req, res) => server.emit('request', req, res);
